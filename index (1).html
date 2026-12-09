@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ShikshaTest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ================= THEME ================= */
+
+:root{
+--bg:#fff1f2;
+--panel:#ffffff;
+--primary:#ef4444;
+--secondary:#fb7185;
+--text:#7f1d1d;
+--shadow:rgba(239,68,68,.35);
+}
+
+#darkToggle:checked ~ .app{
+--bg:#020617;
+--panel:#020617;
+--primary:#fb7185;
+--secondary:#f87171;
+--text:#fecaca;
+--shadow:rgba(248,113,113,.45);
+}
+
+*{box-sizing:border-box;font-family:Segoe UI,system-ui}
+
+html,
+body{height:100%;}
+
+body{margin:0;overflow:hidden;background:var(--bg);}
+
+/* ================= FLOAT TITLE ================= */
+
+@keyframes floatTitle{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-12px)}
+}
+
+/* ================= HERO ================= */
+
+.hero{
+position:relative;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+border-radius:28px;
+padding:48px;
+color:white;
+box-shadow:0 20px 45px var(--shadow);
+margin-bottom:30px;
+overflow:hidden;
+animation:floatTitle 6s ease-in-out infinite;
+}
+
+.hero:before,
+.hero:after{
+content:"";
+position:absolute;
+width:240px;
+height:240px;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+top:-80px;
+right:-60px;
+}
+
+.hero:after{
+width:160px;
+height:160px;
+top:auto;
+bottom:-60px;
+left:-50px;
+}
+
+.hero h1{
+font-size:40px;
+font-weight:800;
+letter-spacing:.8px;
+text-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+
+/* ================= CAMERA ================= */
+
+.camera-box{
+position:fixed;
+right:22px;
+top:90px;
+width:260px;
+background:var(--panel);
+border-radius:18px;
+padding:10px;
+box-shadow:0 14px 35px var(--shadow);
+display:none;
+z-index:999;
+}
+
+.camera-box video{
+width:100%;
+border-radius:12px;
+border:3px solid var(--primary);
+}
+
+.proctor-badge{
+position:absolute;
+top:-12px;
+left:12px;
+background:var(--primary);
+color:white;
+padding:4px 10px;
+font-size:12px;
+border-radius:20px;
+}
+
+/* ================= WARNING ================= */
+
+.warning-counter{
+position:fixed;
+top:12px;
+left:50%;
+transform:translateX(-50%);
+background:#dc2626;
+color:white;
+padding:8px 18px;
+border-radius:20px;
+font-weight:700;
+display:none;
+z-index:3000;
+}
+
+/* ================= TOGGLE ================= */
+
+.toggle-wrap{
+position:fixed;
+top:18px;
+right:20px;
+z-index:1000;
+}
+
+.toggle{
+background:var(--panel);
+padding:10px 16px;
+border-radius:20px;
+box-shadow:0 10px 25px var(--shadow);
+cursor:pointer;
+}
+
+/* ================= LAYOUT ================= */
+
+.app{
+display:flex;
+height:100vh;
+min-height:100vh;
+background:var(--bg);
+color:var(--text);
+transition:.5s;
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+width:260px;
+height:100vh;
+flex-shrink:0;
+overflow-y:auto;
+background:linear-gradient(180deg,var(--primary),var(--secondary));
+padding:28px;
+color:white;
+}
+
+.brand{
+font-size:22px;
+font-weight:700;
+margin-bottom:34px;
+}
+
+.nav button{
+width:100%;
+margin:10px 0;
+padding:14px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,.2);
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.nav button.active,
+.nav button:hover{
+background:white;
+color:#991b1b;
+transform:scale(1.05);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+flex:1;
+height:100vh;
+min-width:0;
+overflow-y:auto;
+padding:36px 36px 130px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:26px;
+}
+
+.card{
+background:var(--panel);
+padding:26px;
+border-radius:20px;
+box-shadow:0 10px 28px var(--shadow);
+cursor:pointer;
+transition:.3s;
+}
+
+.card:hover{transform:translateY(-10px) scale(1.05);}
+
+.footer{
+margin-top:45px;
+text-align:center;
+font-size:18px;
+font-weight:700;
+}
+
+.section{display:none}
+.section.active{display:block}
+
+/* ================= HELP ================= */
+
+@keyframes floatHelp{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-16px)}
+}
+
+.help-girl{
+position:fixed;
+right:20px;
+bottom:40px;
+display:flex;
+align-items:center;
+gap:14px;
+z-index:800;
+animation:floatHelp 3s ease-in-out infinite;
+pointer-events:none;
+}
+
+.help-bubble{
+background:white;
+padding:14px 18px;
+border-radius:18px;
+box-shadow:0 10px 25px var(--shadow);
+font-weight:600;
+}
+
+.girl{width:70px;height:120px}
+
+.girl .head{
+width:50px;height:50px;
+background:#fde68a;
+border-radius:50%;
+margin:auto;
+}
+
+.girl .body{
+width:36px;height:50px;
+background:#fb7185;
+border-radius:12px;
+margin:4px auto;
+}
+
+/* ================= BUTTON ================= */
+
+.exam-btn{
+padding:12px 26px;
+border:none;
+border-radius:20px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.exam-btn.end{background:#7f1d1d;margin-left:15px;}
+
+/* ================= MCQ ================= */
+
+.mcq{
+background:var(--panel);
+padding:24px;
+border-radius:20px;
+box-shadow:0 12px 30px var(--shadow);
+margin-top:25px;
+}
+
+.option{margin:8px 0}
+
+.option{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.mcq-question{
+padding-bottom:16px;
+margin-bottom:16px;
+border-bottom:1px solid rgba(127,29,29,.15);
+}
+
+.data-table{
+width:100%;
+border-collapse:collapse;
+background:var(--panel);
+box-shadow:0 10px 28px var(--shadow);
+border-radius:14px;
+overflow:hidden;
+}
+
+.data-table th,
+.data-table td{
+padding:12px;
+border-bottom:1px solid rgba(127,29,29,.12);
+text-align:left;
+}
+
+.hall-qr{
+width:180px;
+height:180px;
+background:white;
+padding:12px;
+border-radius:12px;
+box-shadow:0 10px 28px var(--shadow);
+}
+
+input[type=text],
+input[type=password]{
+width:100%;
+padding:8px;
+margin:6px 0;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.auth-status{
+margin-top:16px;
+font-size:13px;
+font-weight:700;
+line-height:1.4;
+}
+
+.login-panel{
+max-width:420px;
+background:var(--panel);
+padding:24px;
+border-radius:16px;
+box-shadow:0 10px 28px var(--shadow);
+}
+
+.login-message{
+font-weight:700;
+min-height:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="warning-counter" id="warningCounter">
+⚠ Tab switch detected — Warnings: <span id="warnCount">0</span>
+</div>
+
+<input type="checkbox" id="darkToggle" hidden>
+
+<div class="toggle-wrap">
+<label class="toggle" for="darkToggle">🌙 Dark Mode</label>
+</div>
+
+<!-- CAMERA -->
+
+<div class="camera-box" id="cameraBox">
+<div class="proctor-badge">🔴 Proctored</div>
+<video id="video" autoplay muted playsinline></video>
+</div>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+<div class="brand">ShikshaTest</div>
+
+<div class="nav">
+<button class="active" onclick="showSection('dashboard',this)">🏠 Dashboard</button>
+<button onclick="showSection('hall',this)">🎫 Hall Ticket</button>
+<button onclick="showSection('create',this)">➕ Create Exam</button>
+<button onclick="showSection('exam',this)">📝 Start Exam</button>
+<button onclick="showSection('results',this)">📊 Results</button>
+<button onclick="showSection('analytics',this)">📈 Analytics</button>
+
+<button id="loginNav" onclick="showSection('login',this)">Login</button>
+
+<button id="logoutNav" onclick="logout()">Logout</button>
+
+<div class="auth-status" id="authStatus">Not logged in</div>
+</div>
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section active">
+
+<div class="hero">
+<h1>ShikshaTest</h1>
+</div>
+
+<div class="grid">
+
+<div class="card" onclick="showSection('exam')">
+<h3>📝 Start Exam</h3>
+</div>
+
+<div class="card" onclick="showSection('create')">
+<h3>➕ Create Exam</h3>
+</div>
+
+<div class="card" onclick="showSection('results')">
+<h3>📊 Performance</h3>
+</div>
+
+<div class="card" onclick="showSection('analytics')">
+<h3>📈 Analytics</h3>
+</div>
+
+<div class="card">
+<h3>📜 Instructions</h3>
+<p>Proctored • Timer Based • No Tab Switch</p>
+</div>
+
+</div>
+
+<div class="footer">
+✨ Best of Luck for Your Examination 👍
+</div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div id="login" class="section">
+<h1>Login</h1>
+
+<div class="login-panel">
+<input id="username" type="text" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+
+<button class="exam-btn" onclick="login()">Login</button>
+
+<p class="login-message" id="loginMessage"></p>
+<p>Demo admin: admin / admin123</p>
+<p>Demo student: student / student123</p>
+</div>
+
+</div>
+
+<!-- HALL -->
+
+<div id="hall" class="section">
+<h1>🎫 Hall Ticket</h1>
+<p>Your QR Code will appear here.</p>
+</div>
+
+<!-- CREATE -->
+
+<div id="create" class="section">
+
+<h1>🛠 Create Your Own Exam</h1>
+
+<input id="qText" placeholder="Question text">
+<input id="o1" placeholder="Option 1">
+<input id="o2" placeholder="Option 2">
+<input id="o3" placeholder="Option 3">
+<input id="o4" placeholder="Option 4">
+<input id="ans" placeholder="Correct Answer">
+
+<button class="exam-btn" onclick="addQuestion()">➕ Add Question</button>
+
+<p id="count"></p>
+
+</div>
+
+<!-- EXAM -->
+
+<div id="exam" class="section">
+
+<h1>📝 Proctored Online Exam</h1>
+
+<button class="exam-btn" onclick="startExam()">▶ Start Exam</button>
+<button class="exam-btn end" onclick="endExam()">⛔ End Exam</button>
+
+<div class="mcq" id="mcqBox"></div>
+
+</div>
+
+<!-- RESULTS -->
+
+<div id="results" class="section">
+<h1>📊 Results</h1>
+<p>Marks will appear here.</p>
+</div>
+
+<!-- ANALYTICS -->
+
+<div id="analytics" class="section">
+<h1>📈 Analytics</h1>
+<p>Graphs & statistics here.</p>
+</div>
+
+</main>
+</div>
+
+<!-- HELP -->
+
+<div class="help-girl">
+<div class="help-bubble">Want any help? 😊</div>
+<div class="girl">
+<div class="head"></div>
+<div class="body"></div>
+</div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
